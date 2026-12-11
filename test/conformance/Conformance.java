@@ -3,11 +3,21 @@ import com.google.gson.*;
 import java.nio.charset.StandardCharsets;
 public class Conformance {
  public static void main(String[] args){JsonObject out=new JsonObject();try{JsonObject input=JsonParser.parseString(new String(System.in.readAllBytes(),StandardCharsets.UTF_8)).getAsJsonObject();JsonObject p=input.has("params")?input.getAsJsonObject("params"):new JsonObject();AnyOAuth c=new AnyOAuth(value(input,"baseUrl"),value(input,"clientId"),value(input,"clientSecret"));JsonElement result=switch(value(input,"action")){
- case "exchangeCode" -> c.exchangeCode(p);
+ case "createLoginSession" -> c.createLoginSession(p);
+case "loginResult" -> c.loginResult(p);
+case "exchangeCode" -> c.exchangeCode(p);
 case "profile" -> c.profile(p);
 case "revoke" -> c.revoke(p);
 case "providers" -> c.providers(p);
- case "pkceChallenge" -> new JsonPrimitive(AnyOAuth.pkceChallenge(value(p,"codeVerifier")));
+ case "startLogin" -> c.startLogin(p);
+case "completeLogin" -> c.completeLogin(p);
+case "getProfile" -> c.getProfile(p);
+case "getProviders" -> c.getProviders(p);
+case "revokeProfileToken" -> c.revokeProfileToken(p);
+case "createLoginAttempt" -> c.createLoginAttempt(p);
+case "createLoginURL" -> new JsonPrimitive(c.createLoginURL(p));
+case "validateLoginCallback" -> c.validateLoginCallback(p);
+case "pkceChallenge" -> new JsonPrimitive(AnyOAuth.pkceChallenge(value(p,"codeVerifier")));
  case "createTransaction" -> AnyOAuth.createTransaction();
  case "authorizationUrl" -> new JsonPrimitive(c.authorizationUrl(p));
  case "validateCallback" -> AnyOAuth.validateCallback(p);
